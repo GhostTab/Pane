@@ -1,69 +1,74 @@
-import Image from "next/image";
+import Link from "next/link";
+import { Suspense } from "react";
+
+import { BrandMark } from "@/components/brand-mark";
+import { ShowcasePreview } from "@/components/showcase-preview";
+import { WaitlistForm } from "@/components/waitlist-form";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <div className="marketing">
+      <header className="site-header">
+        <BrandMark />
+        <nav className="header-links" aria-label="Primary">
+          <a href="#pricing">Pricing</a>
+          <Link href="/studio">Studio</Link>
+        </nav>
+      </header>
+
+      <main id="content" className="page">
+        <section className="hero">
+          <h1>Your personal page. Built as a Bento grid.</h1>
+          <p>
+            A public site at your username — hero, links, photos, and one-tap
+            copy handles. Edit it live. Publish when it feels right.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+          <div className="hero-actions">
+            <Link className="btn-primary" href="/studio">
+              Open studio
+            </Link>
+            <Link className="btn-ghost" href="/luna">
+              See an example
+            </Link>
+          </div>
+        </section>
+
+        <section className="section">
+          <h2>Examples</h2>
+          <ShowcasePreview />
+        </section>
+
+        <section className="section" id="reserve">
+          <h2>Reserve a handle</h2>
+          <Suspense fallback={null}>
+            <WaitlistForm />
+          </Suspense>
+        </section>
+
+        <section className="section" id="pricing">
+          <h2>Pricing</h2>
+          <div className="pricing">
+            <article className="price-card">
+              <p className="kicker">Free</p>
+              <strong>₱0</strong>
+              <p>Custom URL, 8 blocks, 3 themes, guestbook, Story export.</p>
+            </article>
+            <article className="price-card">
+              <p className="kicker">Pro</p>
+              <strong>₱69/mo or ₱249 lifetime</strong>
+              <p>
+                Unlimited blocks, PS2 &amp; Receipt themes, all-time stats. Early
+                bird ₱129.
+              </p>
+            </article>
+          </div>
+        </section>
       </main>
+
+      <footer className="site-footer">
+        <span translate="no">Pane</span>
+        <span>A personal page for everyone</span>
+      </footer>
     </div>
   );
 }

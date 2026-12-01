@@ -1,0 +1,3 @@
+# Link a project with: npx supabase link --project-ref <ref>
+# Generate types with: npx supabase gen types typescript --local > src/types/database.ts
+# Schema migrations live in ./migrations — none yet (editor prototype is local-first).
